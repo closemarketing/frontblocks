@@ -1,7 +1,6 @@
 <?php
 /**
  * Tests for FrontBlocks\Admin\Settings — covering sanitize_settings() logic
- * that is NOT already exercised by CookieNoticeSettingsSanitizationTest
  * (events type, scroll-to-top, maintenance mode, a GA4 id pasted through the
  * generic tracking-integration field, boolean options, the short-description
  * mutual exclusion rule) plus a few other public helper methods.

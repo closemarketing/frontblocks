@@ -44,17 +44,6 @@ class RedundantPluginsTest extends TestCase {
 	}
 
 	/**
-	 * Cookie Notice's entry was removed along with the module itself: with no
-	 * runtime banner left in FrontBlocks, this feature no longer makes any
-	 * third-party cookie-consent plugin redundant.
-	 */
-	public function test_cookie_notice_entry_no_longer_exists() {
-		$entries = RedundantPlugins::get_entries();
-
-		$this->assertArrayNotHasKey( 'cookie-notice', $entries );
-	}
-
-	/**
 	 * New pairings (e.g. a future image compression feature) must be
 	 * addable purely through the filter, without editing RedundantPlugins.
 	 */
