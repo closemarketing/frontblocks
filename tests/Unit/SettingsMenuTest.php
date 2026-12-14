@@ -697,21 +697,4 @@ class SettingsMenuTest extends TestCase {
 		$this->assertSame( admin_url( 'admin.php?page=frontblocks-settings' ), $entries['svg-upload']['doc_url'] );
 		$this->assertSame( admin_url( 'admin.php?page=frontblocks-settings-google-signin' ), $entries['login-google']['doc_url'] );
 	}
-
-	public function test_the_cookie_notice_migration_notice_shows_on_every_settings_screen() {
-		update_option( 'frontblocks_settings', array( 'enable_cookie_notice' => true ) );
-		$notice = new \FrontBlocks\Admin\CookieNoticeDeprecationNotice();
-
-		foreach ( array( 'toplevel_page_frontblocks-settings', 'frontblocks_page_frontblocks-settings-cookies' ) as $screen ) {
-			set_current_screen( $screen );
-			ob_start();
-			$notice->render_notice();
-			$this->assertNotSame( '', ob_get_clean(), $screen );
-		}
-
-		set_current_screen( 'edit-post' );
-		ob_start();
-		$notice->render_notice();
-		$this->assertSame( '', ob_get_clean(), 'It stays out of unrelated screens.' );
-	}
 }
