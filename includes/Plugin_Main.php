@@ -21,14 +21,14 @@ class Plugin_Main {
 	/**
 	 * Plugin instance.
 	 *
-	 * @var FrontBlocks
+	 * @var self
 	 */
 	private static $instance = null;
 
 	/**
 	 * Get plugin instance.
 	 *
-	 * @return FrontBlocks
+	 * @return self
 	 */
 	public static function get_instance() {
 		if ( null === self::$instance ) {

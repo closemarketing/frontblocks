@@ -141,7 +141,7 @@ class Testimonials {
 	/**
 	 * Render metabox content.
 	 *
-	 * @param WP_Post $post Post object.
+	 * @param \WP_Post $post Post object.
 	 * @return void
 	 */
 	public function render_metabox_stars( $post ) {
