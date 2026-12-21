@@ -43,7 +43,7 @@ class Counter {
 
 		wp_register_script(
 			'frontblocks-counter-editor',
-			FRBL_PLUGIN_URL . 'assets/counter/frontblocks-counter.js',
+			FRBL_PLUGIN_URL . 'assets/counter/frontblocks-counter-option.js',
 			$dependencies,
 			FRBL_VERSION,
 			true
