@@ -22,7 +22,9 @@
 
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="frontblocks" />
+			<property name="text_domain" type="array">
+				<element value="frontblocks" />
+			</property>
 		</properties>
 	</rule>
 
