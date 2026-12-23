@@ -263,6 +263,6 @@ class TokenVerifier {
 			$data .= str_repeat( '=', 4 - $pad );
 		}
 
-		return (string) base64_decode( $data ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+		return (string) base64_decode( $data ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- decodes a JWT segment, it does not obfuscate code.
 	}
 }

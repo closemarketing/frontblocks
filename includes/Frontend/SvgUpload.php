@@ -97,7 +97,7 @@ class SvgUpload {
 			return $file;
 		}
 
-		$svg_content = file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$svg_content = file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads the uploaded temporary file, not a remote URL.
 
 		if ( false === $svg_content ) {
 			$file['error'] = __( 'Could not read the SVG file.', 'frontblocks' );
@@ -111,7 +111,7 @@ class SvgUpload {
 			return $file;
 		}
 
-		file_put_contents( $file['tmp_name'], $sanitized ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( $file['tmp_name'], $sanitized ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- rewrites the uploaded temporary file with its sanitized content.
 
 		return $file;
 	}
@@ -166,8 +166,8 @@ class SvgUpload {
 				$to_remove[] = $element;
 			}
 			foreach ( $to_remove as $element ) {
-				if ( $element->parentNode ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
-					$element->parentNode->removeChild( $element ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+				if ( $element->parentNode ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM node properties are camelCase.
+					$element->parentNode->removeChild( $element ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM node properties are camelCase.
 				}
 			}
 		}
@@ -183,11 +183,11 @@ class SvgUpload {
 			$attrs_to_remove = array();
 
 			foreach ( $element->attributes as $attr ) {
-				$attr_lower = strtolower( $attr->nodeName ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+				$attr_lower = strtolower( $attr->nodeName ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM node properties are camelCase.
 
 				// Remove all on* event handlers.
 				if ( 0 === strpos( $attr_lower, 'on' ) ) {
-					$attrs_to_remove[] = $attr->nodeName; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+					$attrs_to_remove[] = $attr->nodeName; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM node properties are camelCase.
 					continue;
 				}
 
@@ -195,7 +195,7 @@ class SvgUpload {
 				if ( in_array( $attr_lower, array( 'href', 'xlink:href', 'src', 'action', 'formaction', 'data' ), true ) ) {
 					$value = ltrim( preg_replace( '/\s+/', '', $attr->value ) );
 					if ( 0 === stripos( $value, 'javascript:' ) || 0 === stripos( $value, 'data:text' ) ) {
-						$attrs_to_remove[] = $attr->nodeName; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+						$attrs_to_remove[] = $attr->nodeName; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM node properties are camelCase.
 					}
 				}
 			}

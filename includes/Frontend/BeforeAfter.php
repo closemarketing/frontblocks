@@ -190,7 +190,7 @@ class BeforeAfter {
 		<div
 			class="<?php echo esc_attr( $wrapper_class ); ?>"
 			data-initial-position="<?php echo esc_attr( $initial_position ); ?>"
-			<?php echo $wrapper_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo $wrapper_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the height is escaped with esc_attr() when the attribute is built. ?>
 		>
 			<div class="frbl-before-after__after">
 				<img src="<?php echo esc_url( $after_url ); ?>" alt="" loading="lazy">

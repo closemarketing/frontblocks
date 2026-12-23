@@ -63,7 +63,7 @@ class FluidTypography {
 
 		$fluid_css = $this->convert_to_fluid_typography( $source_css );
 
-		if ( current_user_can( 'manage_options' ) && isset( $_GET['frbl_debug'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( current_user_can( 'manage_options' ) && isset( $_GET['frbl_debug'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only debug flag, nothing is processed.
 			add_action(
 				'wp_head',
 				function () use ( $fluid_css ) {
@@ -106,7 +106,7 @@ class FluidTypography {
 		// 3. Classic themes — read the theme's style.css.
 		$stylesheet = get_stylesheet_directory() . '/style.css';
 		if ( file_exists( $stylesheet ) ) {
-			$css = file_get_contents( $stylesheet ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$css = file_get_contents( $stylesheet ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads the active theme stylesheet from disk, not a remote URL.
 			if ( ! empty( $css ) ) {
 				return $css;
 			}

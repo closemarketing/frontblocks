@@ -196,8 +196,8 @@ class GoogleSignIn {
 		// 1. Match by previously linked Google account ID.
 		$linked = get_users(
 			array(
-				'meta_key'   => self::META_GOOGLE_ID, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_value' => $sub, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_key'   => self::META_GOOGLE_ID, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-off lookup of the user linked to this Google account.
+				'meta_value' => $sub, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one-off lookup of the user linked to this Google account.
 				'number'     => 1,
 				'fields'     => 'ID',
 			)
@@ -330,7 +330,7 @@ class GoogleSignIn {
 			'frontblocks-google-identity-services',
 			'https://accounts.google.com/gsi/client',
 			array(),
-			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google's own self-versioned CDN script.
 			true
 		);
 
@@ -397,7 +397,7 @@ class GoogleSignIn {
 		$redirect_to = admin_url();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- read-only redirect target, validated via wp_validate_redirect() below.
 		if ( isset( $_GET['redirect_to'] ) ) {
-			$redirect_to = wp_validate_redirect( sanitize_text_field( wp_unslash( $_GET['redirect_to'] ) ), admin_url() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$redirect_to = wp_validate_redirect( sanitize_text_field( wp_unslash( $_GET['redirect_to'] ) ), admin_url() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect target, validated with wp_validate_redirect().
 		}
 
 		$this->ensure_frontend_assets( $redirect_to );

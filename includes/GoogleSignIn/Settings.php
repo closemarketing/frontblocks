@@ -158,7 +158,7 @@ class Settings {
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only status flag.
 		if ( isset( $_GET['gsi-error'] ) ) {
-			echo '<div class="tw:mb-4 tw:p-3 tw:rounded-lg tw:bg-red-50 tw:border tw:border-red-200 tw:text-sm tw:text-red-700">' . esc_html( sanitize_text_field( wp_unslash( $_GET['gsi-error'] ) ) ) . '</div>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			echo '<div class="tw:mb-4 tw:p-3 tw:rounded-lg tw:bg-red-50 tw:border tw:border-red-200 tw:text-sm tw:text-red-700">' . esc_html( sanitize_text_field( wp_unslash( $_GET['gsi-error'] ) ) ) . '</div>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only error message, escaped on output.
 		}
 		?>
 		<p class="tw:text-sm tw:text-gray-600 tw:mt-0 tw:mb-4">

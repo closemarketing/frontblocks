@@ -241,7 +241,7 @@ class Testimonials {
 												<h3 class="testimonial-name"><?php echo esc_html( $nombre ); ?></h3>
 												<p class="testimonial-text">"<?php echo esc_html( $texto_resena ); ?>"</p>
 												<div class="stars-container">
-														<?php echo $stars_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+														<?php echo $stars_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built above from static strings. ?>
 												</div>
 										</div>
 								</div>

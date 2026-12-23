@@ -372,7 +372,7 @@ class ShapeAnimations {
 	 * @param array  $attrs Block attributes (unused, kept for consistent signature).
 	 * @return string Modified block content.
 	 */
-	private function render_css_animation( $block_content, $json_data, $attrs ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+	private function render_css_animation( $block_content, $json_data, $attrs ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- keeps the signature shared by the other render methods.
 		// Extract SVG and animation data.
 		$custom_svg          = isset( $json_data['svg'] ) ? $json_data['svg'] : '';
 		$animation_data      = isset( $json_data['animation'] ) ? $json_data['animation'] : array();

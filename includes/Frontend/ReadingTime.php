@@ -255,7 +255,7 @@ class ReadingTime {
 		<div class="<?php echo esc_attr( $wrapper_class ); ?>">
 			<div class="frbl-reading-time" style="<?php echo esc_attr( $style_vars ); ?>">
 				<?php if ( $show_icon ) : ?>
-					<span class="frbl-reading-time-icon"><?php echo $icon_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="frbl-reading-time-icon"><?php echo $icon_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG shipped with the plugin. ?></span>
 				<?php endif; ?>
 				<span class="frbl-reading-time-text">
 					<?php

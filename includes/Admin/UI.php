@@ -31,7 +31,7 @@ class UI {
 		<div class="frbl-feature-card frbl-feature-active">
 			<div class="frbl-feature-content">
 				<div class="frbl-feature-icon">
-					<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG shipped with the plugin. ?>
 				</div>
 				<div class="frbl-feature-info">
 					<h3 class="frbl-feature-title">
@@ -57,7 +57,7 @@ class UI {
 	 */
 	public static function show_pro_info_card( $icon_slug, $title, $description ) {
 		$icon_path = FRBL_PLUGIN_PATH . 'assets/admin/icons/' . $icon_slug . '.svg';
-		$icon_svg  = file_exists( $icon_path ) ? file_get_contents( $icon_path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$icon_svg  = file_exists( $icon_path ) ? file_get_contents( $icon_path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local file shipped with the plugin, not a remote URL.
 		$pro_url   = 'https://close.technology/wordpress-plugins/frontblocks-pro/?utm_source=frontblocks&utm_medium=plugin&utm_campaign=settings-pro-card';
 		?>
 		<a href="<?php echo esc_url( $pro_url ); ?>" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
@@ -65,7 +65,7 @@ class UI {
 				<div class="frbl-pro-badge">PRO</div>
 				<div class="frbl-feature-content">
 					<div class="frbl-feature-icon">
-						<?php echo $icon_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo $icon_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG shipped with the plugin. ?>
 					</div>
 					<div class="frbl-feature-info">
 						<h3 class="frbl-feature-title">
