@@ -8,7 +8,7 @@ Guidelines for AI coding agents working on this WordPress plugin.
 
 **Cookie Notice has been removed from FrontBlocks and moved to FrontConsent** (`wp-content/plugins/frontconsent/`), a dedicated standalone plugin. This was a deliberate hard cutover, not a transition: the runtime banner, its AJAX consent endpoints, and its GTM/GA4/other tracking integrations no longer exist in this plugin. FrontBlocks only keeps a promo/migration-notice UI (`includes/Admin/Settings.php`'s `render_cookie_notice_promo_tab()` and `includes/Admin/CookieNoticeDeprecationNotice.php`) pointing site owners at FrontConsent. Do not add cookie-consent runtime code back here — new cookie-consent work belongs in FrontConsent's own `AGENTS.md`.
 
-- **PHP minimum:** 7.0
+- **PHP minimum:** 7.4
 - **WordPress minimum:** 5.8 (required for the image-format-output filters used by Image Management)
 - **Namespace:** `FrontBlocks\`
 - **Prefix (constants/functions):** `FRBL_` / `frbl_` / `frontblocks_`
