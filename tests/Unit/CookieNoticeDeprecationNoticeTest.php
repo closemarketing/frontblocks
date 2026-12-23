@@ -104,6 +104,12 @@ class CookieNoticeDeprecationNoticeTest extends TestCase {
 	}
 
 	public function test_action_url_installs_frontconsent_when_it_is_not_present() {
+		foreach ( array( 'frontconsent', 'front-consent' ) as $folder ) {
+			if ( file_exists( WP_PLUGIN_DIR . '/' . $folder . '/frontconsent.php' ) ) {
+				$this->markTestSkipped( 'FrontConsent is present in the plugins folder, so the install link is not offered.' );
+			}
+		}
+
 		$url = CookieNoticeDeprecationNotice::get_frontconsent_action_url();
 
 		$this->assertStringContainsString( 'update.php', $url );
