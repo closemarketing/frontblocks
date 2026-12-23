@@ -180,7 +180,7 @@ class Maintenance {
 			<meta name="viewport" content="width=device-width, initial-scale=1">
 			<meta name="robots" content="noindex, nofollow">
 			<title><?php echo esc_html( $title ); ?></title>
-			<style><?php echo self::get_maintenance_css(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></style>
+			<style><?php echo self::get_maintenance_css(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static CSS file shipped with the plugin. ?></style>
 		</head>
 		<body class="frbl-maintenance-body">
 			<div class="frbl-maintenance-overlay" <?php echo $image_url ? 'style="background-image: url(\'' . esc_url( $image_url ) . '\');"' : ''; ?>>
@@ -211,6 +211,6 @@ class Maintenance {
 			return '';
 		}
 
-		return file_get_contents( $css_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		return file_get_contents( $css_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local file shipped with the plugin, not a remote URL.
 	}
 }

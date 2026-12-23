@@ -1649,7 +1649,7 @@ class Settings {
 			<div class="frbl-admin-body">
 				<?php
 				// Show success message after settings are saved.
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag, nothing is processed.
 				if ( isset( $_GET['settings-updated'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['settings-updated'] ) ) ) :
 					?>
 					<div style="background-color: #f0fdf4; border-left: 4px solid #4ade80; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);">
@@ -1670,7 +1670,7 @@ class Settings {
 				endif;
 
 				// Show error message if saving failed.
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag, nothing is processed.
 				if ( isset( $_GET['settings-error'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['settings-error'] ) ) ) :
 					?>
 					<div style="background-color: #fef2f2; border-left: 4px solid #f87171; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);">
@@ -1691,7 +1691,7 @@ class Settings {
 				endif;
 
 				// Show license activated message.
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag, nothing is processed.
 				if ( isset( $_GET['license_activated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['license_activated'] ) ) ) :
 					?>
 					<div style="background-color: #f0fdf4; border-left: 4px solid #4ade80; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);">
@@ -1712,7 +1712,7 @@ class Settings {
 				endif;
 
 				// Show license deactivated message.
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag, nothing is processed.
 				if ( isset( $_GET['license_deactivated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['license_deactivated'] ) ) ) :
 					?>
 					<div style="background-color: #fffbeb; border-left: 4px solid #fbbf24; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);">
@@ -1733,9 +1733,9 @@ class Settings {
 				endif;
 
 				// Show license error message.
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag, nothing is processed.
 				if ( isset( $_GET['license_error'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['license_error'] ) ) ) :
-					// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only error message, escaped on output.
 					$error_msg = isset( $_GET['error_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['error_msg'] ) ) : '';
 					?>
 					<div style="background-color: #fef2f2; border-left: 4px solid #f87171; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);">
@@ -2120,7 +2120,7 @@ class Settings {
 		$options = get_option( 'frontblocks_settings', array() );
 		$enabled = ! empty( $options['enable_fluid_typography'] );
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only debug flag, nothing is processed.
 		if ( ! $enabled || ! isset( $_GET['frbl_debug_typography'] ) ) {
 			return;
 		}
@@ -2145,7 +2145,7 @@ class Settings {
 				<?php echo esc_html__( 'This shows the GeneratePress font settings being used by the Fluid Typography module.', 'frontblocks' ); ?>
 			</p>
 			<div class="tw:bg-white tw:p-4 tw:rounded tw:border tw:border-gray-300 tw:overflow-auto" style="max-height: 400px;">
-				<pre style="margin: 0; font-size: 12px;"><?php print_r( $font_settings ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r ?></pre>
+				<pre style="margin: 0; font-size: 12px;"><?php echo esc_html( print_r( $font_settings, true ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- debug dump shown only on request. ?></pre>
 			</div>
 			<p class="tw:text-xs tw:text-gray-500 tw:mt-4">
 				<?php
@@ -2595,7 +2595,7 @@ class Settings {
 
 			<div class="frbl-feature-content">
 				<div class="frbl-feature-icon">
-					<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG shipped with the plugin. ?>
 				</div>
 				<div class="frbl-feature-info">
 					<h3 class="frbl-feature-title">
@@ -2661,7 +2661,7 @@ class Settings {
 		$icon_path = FRBL_PLUGIN_PATH . 'assets/admin/icons/' . $icon_name . '.svg';
 
 		if ( file_exists( $icon_path ) ) {
-			$svg_content = file_get_contents( $icon_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$svg_content = file_get_contents( $icon_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local file shipped with the plugin, not a remote URL.
 			return $svg_content ? $svg_content : '';
 		}
 
@@ -3644,7 +3644,7 @@ class Settings {
 								? esc_html__( 'Activate your license in the %s section below to unlock all features.', 'frontblocks' )
 								/* translators: %s: FrontBlocks PRO link */
 								: esc_html__( 'Unlock these features with %s.', 'frontblocks' ),
-							$anchor // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							$anchor // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- link markup built above from hard-coded HTML.
 						);
 						?>
 					</p>
@@ -3950,7 +3950,7 @@ class Settings {
 		}
 
 		// Nonce verification.
-		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- this reads the nonce that is verified right below.
 		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'frontblocks_settings-options' ) ) {
 			add_settings_error( 'frontblocks_settings', 'frontblocks_settings_nonce', esc_html__( 'Security check failed. Please try again.', 'frontblocks' ), 'error' );
 

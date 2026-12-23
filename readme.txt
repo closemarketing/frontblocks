@@ -223,6 +223,9 @@ More information in the [FrontBlocks PRO](https://close.technology/en/wordpress-
 
 == Changelog ==
 
+= Unreleased =
+*   Fixed: The Fluid Typography debug panel in the settings now escapes the settings it prints.
+
 = 1.5.6 =
 *   Added: Export and import the FrontBlocks settings as a JSON file from the new Backup tab, to clone a configuration between sites. Credentials, license keys and values tied to a site are never exported, every imported value is validated, and add-ons can extend it with the `frontblocks_import_settings_schema` and `frontblocks_export_settings` filters, and move content such as the popups of FrontBlocks PRO with `frontblocks_export_content` and `frontblocks_import_content`.
 *   Changed: FrontBlocks has a menu of its own in the admin sidebar, with a submenu entry for each settings tab, instead of a page under Appearance. Testimonials and Events (with their categories) move into the same menu. The old Appearance URL redirects to the new menu, keeping its arguments and tab. Companion plugins can link to a tab with `Settings::get_settings_url()` and recognize its screens with `Settings::is_settings_screen()`.

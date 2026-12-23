@@ -35,6 +35,38 @@ class SettingsTest extends TestCase {
 		parent::tear_down();
 	}
 
+	public function test_fluid_typography_debug_section_escapes_the_dumped_settings() {
+		update_option( 'frontblocks_settings', array( 'enable_fluid_typography' => true ) );
+		update_option( 'generate_settings', array( 'body_font_family' => '</pre><script>alert(1)</script>' ) );
+		$_GET['frbl_debug_typography'] = '1';
+
+		$method = new ReflectionMethod( Settings::class, 'render_debug_section' );
+		$method->setAccessible( true );
+
+		ob_start();
+		$method->invoke( $this->settings );
+		$output = ob_get_clean();
+
+		unset( $_GET['frbl_debug_typography'] );
+		delete_option( 'generate_settings' );
+
+		$this->assertStringContainsString( 'body_font_family', $output );
+		$this->assertStringContainsString( '&lt;script&gt;alert(1)&lt;/script&gt;', $output );
+		$this->assertStringNotContainsString( '<script>', $output );
+	}
+
+	public function test_fluid_typography_debug_section_renders_nothing_without_the_debug_flag() {
+		update_option( 'frontblocks_settings', array( 'enable_fluid_typography' => true ) );
+
+		$method = new ReflectionMethod( Settings::class, 'render_debug_section' );
+		$method->setAccessible( true );
+
+		ob_start();
+		$method->invoke( $this->settings );
+
+		$this->assertSame( '', ob_get_clean() );
+	}
+
 	public function test_sanitize_settings_returns_stored_option_unchanged_without_a_valid_nonce() {
 		unset( $_POST['_wpnonce'] );
 		update_option( 'frontblocks_settings', array( 'enable_testimonials' => true ) );
