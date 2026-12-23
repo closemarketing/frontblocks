@@ -353,10 +353,10 @@ class Animations {
 		$block_content = preg_replace_callback(
 			'/^\s*<([a-z][a-z0-9]*)\s*((?:[^>]|\\n)*?)(?:style="([^"]*?)")?([^>]*?)>/i',
 			function ( $matches ) use ( $properties, $style_attr, $has_animation, $has_glass_effect, $has_hover_bg_scale ) {
-				$tag            = $matches[1] ?? 'div';
-				$beginning      = $matches[2] ?? '';
-				$existing_style = $matches[3] ?? '';
-				$ending         = $matches[4] ?? '';
+				$tag            = $matches[1];
+				$beginning      = $matches[2];
+				$existing_style = $matches[3];
+				$ending         = $matches[4];
 
 				$classes = '';
 

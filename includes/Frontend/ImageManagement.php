@@ -683,7 +683,7 @@ class ImageManagement {
 			}
 		}
 
-		$scale = $query->found_posts > $sample_count && $sample_count > 0 ? $query->found_posts / $sample_count : 1;
+		$scale = $query->found_posts > $sample_count ? $query->found_posts / $sample_count : 1;
 
 		foreach ( $totals as $size_name => $bytes ) {
 			$totals[ $size_name ] = (int) round( $bytes * $scale );

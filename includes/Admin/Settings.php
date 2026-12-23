@@ -3614,69 +3614,6 @@ class Settings {
 	}
 
 	/**
-	 * Render PRO features section after the main form.
-	 *
-	 * @return void
-	 */
-	private function render_pro_section(): void {
-		$pro_blocks    = apply_filters( 'frbl_pro_blocks', $this->get_default_pro_blocks() );
-		$license_valid = function_exists( 'frblp_is_license_valid' ) && frblp_is_license_valid();
-
-		if ( empty( $pro_blocks ) || $license_valid ) {
-			return;
-		}
-
-		?>
-		<div class="frbl-section-wrapper tw:mt-6">
-			<div class="frbl-section-header">
-				<h2 class="tw:text-2xl tw:font-bold tw:text-gray-900 tw:mb-0">
-					<?php echo esc_html__( 'FrontBlocks PRO Features', 'frontblocks' ); ?>
-				</h2>
-				<div class="tw:text-sm tw:text-gray-600">
-					<p class="tw:mt-0 tw:mb-4">
-						<?php
-						$anchor = frbl_is_pro_active()
-							? '<a href="#frontblocks_section_license" class="tw:font-medium tw:text-red-600 tw:hover:text-red-700 tw:underline">' . esc_html__( 'License', 'frontblocks' ) . '</a>'
-							: '<a href="https://close.technology/wordpress-plugins/frontblocks-pro/?utm_source=frontblocks&utm_medium=plugin&utm_campaign=settings-pro-showcase" target="_blank" rel="noopener noreferrer" class="tw:font-medium tw:text-red-600 tw:hover:text-red-700 tw:underline">FrontBlocks PRO</a>';
-						printf(
-							frbl_is_pro_active()
-								/* translators: %s: license section link */
-								? esc_html__( 'Activate your license in the %s section below to unlock all features.', 'frontblocks' )
-								/* translators: %s: FrontBlocks PRO link */
-								: esc_html__( 'Unlock these features with %s.', 'frontblocks' ),
-							$anchor // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						);
-						?>
-					</p>
-				</div>
-			</div>
-
-			<div class="frbl-features-grid">
-				<?php foreach ( $pro_blocks as $block ) : ?>
-					<?php UI::show_pro_info_card( $block['icon'], $block['title'], $block['desc'] ); ?>
-				<?php endforeach; ?>
-			</div>
-
-			<?php if ( ! frbl_is_pro_active() ) : ?>
-			<div class="tw:mt-6 tw:text-center">
-				<a
-					href="https://close.technology/wordpress-plugins/frontblocks-pro/?utm_source=frontblocks&utm_medium=plugin&utm_campaign=settings-pro-cta"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="tw:inline-flex tw:items-center tw:px-6 tw:py-3 tw:border tw:border-transparent tw:text-base tw:font-medium tw:rounded-lg tw:shadow-sm tw:transition-colors tw:duration-200"
-					style="background-color: #ef4444; color: #fff;"
-					onmouseover="this.style.backgroundColor='#dc2626'"
-					onmouseout="this.style.backgroundColor='#ef4444'"
-				>
-					<?php echo esc_html__( 'Get FrontBlocks PRO', 'frontblocks' ); ?> →
-				</a>
-			</div>
-			<?php endif; ?>
-		</div>
-		<?php
-	}
-
-	/**
 	 * Render license section (separate from main form).
 	 *
 	 * @return void
