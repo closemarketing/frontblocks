@@ -28,13 +28,6 @@ class Testimonials {
 	private $option_enable_testimonials = 'enable_testimonials';
 
 	/**
-	 * Page slug.
-	 *
-	 * @var string
-	 */
-	private $page_slug = 'frontblocks-settings';
-
-	/**
 	 * Constructor.
 	 */
 	public function __construct() {

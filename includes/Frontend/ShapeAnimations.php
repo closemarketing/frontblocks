@@ -323,10 +323,10 @@ class ShapeAnimations {
 		$block_content = preg_replace_callback(
 			'/^<([a-z][a-z0-9]*)\s*((?:[^>]|\\n)*?)(?:class="([^"]*?)")?([^>]*?)>/i',
 			function ( $matches ) {
-				$tag            = $matches[1] ?? 'div';
-				$beginning      = $matches[2] ?? '';
-				$existing_class = $matches[3] ?? '';
-				$ending         = $matches[4] ?? '';
+				$tag            = $matches[1];
+				$beginning      = $matches[2];
+				$existing_class = $matches[3];
+				$ending         = $matches[4];
 
 				// Add Lottie wrapper class.
 				if ( ! empty( $existing_class ) ) {
@@ -430,10 +430,10 @@ class ShapeAnimations {
 		$block_content = preg_replace_callback(
 			'/^<([a-z][a-z0-9]*)\s*((?:[^>]|\\n)*?)(?:class="([^"]*?)")?([^>]*?)>/i',
 			function ( $matches ) use ( $animation_class, $animation_trigger, $animation_name ) {
-				$tag            = $matches[1] ?? 'div';
-				$beginning      = $matches[2] ?? '';
-				$existing_class = $matches[3] ?? '';
-				$ending         = $matches[4] ?? '';
+				$tag            = $matches[1];
+				$beginning      = $matches[2];
+				$existing_class = $matches[3];
+				$ending         = $matches[4];
 
 				// Add classes.
 				if ( ! empty( $existing_class ) ) {

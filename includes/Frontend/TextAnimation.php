@@ -461,10 +461,10 @@ class TextAnimation {
 		$block_content = preg_replace_callback(
 			'/^<([a-z][a-z0-9]*)\s*((?:[^>]|\n)*?)(?:style="([^"]*?)")?([^>]*?)>/i',
 			function ( $matches ) use ( $animation ) {
-				$tag    = $matches[1] ?? 'div';
-				$before = $matches[2] ?? '';
-				$style  = $matches[3] ?? '';
-				$after  = $matches[4] ?? '';
+				$tag    = $matches[1];
+				$before = $matches[2];
+				$style  = $matches[3];
+				$after  = $matches[4];
 
 				if ( strpos( $before . $after, 'class="' ) !== false ) {
 					$before = preg_replace(

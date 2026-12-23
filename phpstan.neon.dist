@@ -1,5 +1,8 @@
 parameters:
-    level: 2
+    level: 4
+    # WordPress hands back unvalidated data (options, post meta, filters) typed only by docblocks,
+    # so defensive is_array()/is_string() checks must not be reported as always true.
+    treatPhpDocTypesAsCertain: false
     paths:
         - frontblocks.php
         - includes
