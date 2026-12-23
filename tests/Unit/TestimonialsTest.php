@@ -107,6 +107,37 @@ class TestimonialsTest extends TestCase {
 		unset( $_POST['frontblocks_testimonials_nonce'], $_POST['frontblocks_stars'] );
 	}
 
+	/**
+	 * @dataProvider out_of_range_ratings_provider
+	 */
+	public function test_save_metabox_stars_clamps_the_rating_to_the_valid_range( $submitted, $expected ) {
+		update_option( 'frontblocks_settings', array( 'enable_testimonials' => true ) );
+		$testimonials = new Testimonials();
+
+		$admin_id = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		wp_set_current_user( $admin_id );
+
+		$post_id = self::factory()->post->create( array( 'post_author' => $admin_id ) );
+
+		$_POST['frontblocks_testimonials_nonce'] = wp_create_nonce( basename( FRBL_PLUGIN_PATH . 'includes/Frontend/Testimonials.php' ) );
+		$_POST['frontblocks_stars']               = $submitted;
+
+		$testimonials->save_metabox_stars( $post_id );
+
+		$this->assertSame( $expected, (int) get_post_meta( $post_id, 'frontblocks_stars', true ) );
+
+		unset( $_POST['frontblocks_testimonials_nonce'], $_POST['frontblocks_stars'] );
+	}
+
+	public function out_of_range_ratings_provider() {
+		return array(
+			'above the maximum' => array( '99', 5 ),
+			'negative'          => array( '-3', 0 ),
+			'not a number'      => array( 'abc', 0 ),
+			'decimal'           => array( '4.7', 4 ),
+		);
+	}
+
 	public function test_save_metabox_stars_ignores_request_without_edit_permission() {
 		update_option( 'frontblocks_settings', array( 'enable_testimonials' => true ) );
 		$testimonials = new Testimonials();
