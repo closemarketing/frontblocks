@@ -182,7 +182,9 @@ class Testimonials {
 		}
 
 		if ( isset( $_POST['frontblocks_stars'] ) ) {
-			update_post_meta( $post_id, 'frontblocks_stars', (int) $_POST['frontblocks_stars'] );
+			// Keep the rating within the 0-5 range the metabox offers.
+			$stars = min( 5, max( 0, (int) sanitize_text_field( wp_unslash( $_POST['frontblocks_stars'] ) ) ) );
+			update_post_meta( $post_id, 'frontblocks_stars', $stars );
 		}
 	}
 
