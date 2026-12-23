@@ -3,6 +3,7 @@ Contributors: davidperez, sacrajaimez, alexbreagarcia, matiasquero, amulero, mit
 Tags: carrusel, lightweight, generatepress, gutenberg, maintenance-mode
 Donate link: https://close.marketing/go/donate/
 Requires at least: 5.8
+Requires PHP: 7.4
 Tested up to: 7.2
 Stable tag: 1.5.6
 Version: 1.5.6
@@ -222,6 +223,9 @@ More information in the [FrontBlocks PRO](https://close.technology/en/wordpress-
 2. Go to Settings > FrontBlocks > Features and enable the features you want to use.
 
 == Changelog ==
+
+= Unreleased =
+*   Changed: The minimum required PHP version is now 7.4. WordPress itself already requires 7.4, FrontBlocks PRO requires it, and it is the lowest version the test suite runs on.
 
 = 1.5.6 =
 *   Added: Export and import the FrontBlocks settings as a JSON file from the new Backup tab, to clone a configuration between sites. Credentials, license keys and values tied to a site are never exported, every imported value is validated, and add-ons can extend it with the `frontblocks_import_settings_schema` and `frontblocks_export_settings` filters, and move content such as the popups of FrontBlocks PRO with `frontblocks_export_content` and `frontblocks_import_content`.
